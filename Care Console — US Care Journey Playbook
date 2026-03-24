@@ -1,0 +1,589 @@
+# Care Console — US Care Journey Playbook
+
+**Sales Enablement Guide for US Market Conversations**
+**Apollo HealthAxis | March 2026**
+
+> This document is your field guide to speaking the language of US healthcare buyers. It maps every major care journey model to Care Console capabilities, reimbursement codes, and the business case you should present. Use it to prepare for meetings, answer objections, and position Care Console as the infrastructure layer that makes these journeys operationally viable.
+
+---
+
+## How to use this guide
+
+US healthcare buyers think in "models" — payment models, care models, and management models. Each model has specific CMS rules, billing codes, and workflow requirements. Your job is to show that Care Console is the platform that makes these models *work* — not just technically, but financially.
+
+Every section follows the same structure: what the model is, who cares about it, how it's paid for, what Care Console does for it, and the talk track to use in meetings.
+
+---
+
+## The US care journey landscape at a glance
+
+```mermaid
+mindmap
+  root((US Care<br/>Journey Models))
+    **Monitoring Tools**<br/>The instruments
+      RPM — Remote Patient Monitoring
+      CCM — Chronic Care Management
+      RTM — Remote Therapeutic Monitoring
+      PCM — Principal Care Management
+    **Management Models**<br/>The route map
+      APCM — Advanced Primary Care Mgmt
+      TCM — Transitional Care Management
+      BHI — Behavioral Health Integration
+      CoCM — Collaborative Care Model
+    **Payment Models**<br/>The financial structure
+      TEAM — Bundled surgical episodes
+      ACO — Accountable Care Organizations
+      MSSP — Medicare Shared Savings
+      VBC — Value-Based Contracts
+    **Specialty Journeys**<br/>Clinical blueprints
+      GLP-1 / Obesity management
+      Orthopedic surgical journey
+      Oncology — MEOS
+      Maternal — Fourth Trimester
+      SDOH — Social determinants
+```
+
+### How these models layer together
+
+A single patient can be covered by multiple models simultaneously. Understanding how they stack is critical for sales conversations.
+
+```mermaid
+flowchart TD
+    subgraph PAYMENT["Payment layer — Who bears financial risk"]
+        TEAM_P["TEAM<br/>Bundled surgical episode"]
+        ACO_P["ACO / MSSP<br/>Shared savings"]
+        FFS["Fee-for-Service<br/>Traditional Medicare"]
+    end
+
+    subgraph MANAGEMENT["Management layer — How care is organized"]
+        APCM_M["APCM<br/>Whole-person primary care"]
+        TCM_M["TCM<br/>Post-discharge transition"]
+        PCM_M["PCM<br/>Single condition specialist"]
+        BHI_M["BHI / CoCM<br/>Behavioral health"]
+    end
+
+    subgraph MONITORING["Monitoring layer — What data is collected"]
+        RPM_MON["RPM<br/>Physiologic data"]
+        CCM_MON["CCM<br/>Care coordination time"]
+        RTM_MON["RTM<br/>Therapeutic adherence"]
+    end
+
+    subgraph PLATFORM["Platform layer — Where it all runs"]
+        CC["Care Console<br/>Channels + Care Plans<br/>+ AI Copilot + Analytics"]
+    end
+
+    PAYMENT --> MANAGEMENT
+    MANAGEMENT --> MONITORING
+    MONITORING --> CC
+
+    style PAYMENT fill:#FAEEDA,stroke:#854F0B,color:#412402
+    style MANAGEMENT fill:#EEEDFE,stroke:#534AB7,color:#26215C
+    style MONITORING fill:#E6F1FB,stroke:#185FA5,color:#042C53
+    style PLATFORM fill:#E1F5EE,stroke:#0F6E56,color:#04342C
+```
+
+**Key sales insight:** Care Console operates at the platform layer. It doesn't replace any of these models — it *enables* them. Every model above needs workflow orchestration, communication channels, time tracking, documentation, and outcome measurement. That's what we sell.
+
+---
+
+## Part 1: Monitoring tools — The billable instruments
+
+These are the CMS-defined services that generate direct, per-patient-per-month revenue. They are the economic engine of the Care Console business model in the US.
+
+### RPM — Remote Patient Monitoring
+
+**What it is:** The continuous collection of physiologic data (blood pressure, weight, glucose, SpO2, heart rate) from patients at home using connected devices, with clinical staff reviewing data and communicating with patients.
+
+**Who cares:** Every provider segment — this is the single largest reimbursement opportunity for Care Console customers.
+
+**2026 billing codes and rates:**
+
+| Code | What it covers | 2026 rate | Care Console role |
+|------|---------------|-----------|-------------------|
+| 99453 | Initial device setup and patient education | $21.71 (one-time) | Onboarding workflow, education content delivery |
+| 99445 | Device data transmission, 2–15 days/month — **NEW** | $52.11 | Data capture, threshold alerts |
+| 99454 | Device data transmission, 16–30 days/month | $52.11 | Data capture, threshold alerts |
+| 99470 | First 10 min of care management — **NEW** | ~$26 | Time tracking, brief check-in workflows |
+| 99457 | First 20 min of monitoring and communication | $51.90 | Chat/call touchpoints, time logging |
+| 99458 | Each additional 20 min | $41.42 | Extended care coordination, documentation |
+
+**Maximum monthly RPM revenue per patient: ~$145+**
+
+**What changed in 2026 (use this in conversations):**
+- The new 99445 code eliminates the "16-day hurdle" — providers can now bill for patients who only transmit data for 2–15 days. This opens RPM to post-surgical patients, medication adjustment periods, and intermittent monitoring.
+- The new 99470 code covers just 10 minutes of care management (previously 20 min minimum). This means even brief AI-assisted touchpoints become billable.
+- CMS raised the conversion factor for the first time in five years, increasing all RPM rates by approximately 8–10%.
+
+**Talk track:** *"Your clinicians are already spending time reviewing patient data and making calls. Care Console turns that existing effort into documented, billable RPM activity — and our AI Copilot handles the routine touchpoints so your staff focuses on the patients who need them most."*
+
+---
+
+### CCM — Chronic Care Management
+
+**What it is:** The ongoing coordination and management of care for patients with two or more chronic conditions expected to last at least 12 months. Unlike RPM (which is about device data), CCM is about *time spent coordinating care* — care planning, medication reconciliation, communication with specialists, patient education.
+
+**Who cares:** Primary care practices, multi-specialty groups, health systems with large chronic disease populations.
+
+**2026 billing codes and rates:**
+
+| Code | What it covers | 2026 rate | Care Console role |
+|------|---------------|-----------|-------------------|
+| 99490 | 20 min of non-complex CCM per month | $66.13 | Care plan management, time tracking |
+| 99439 | Each additional 20 min of non-complex CCM | $50.44 | Extended coordination, documentation |
+| 99487 | First 60 min of complex CCM per month | $144.29 | Complex care workflows, multi-provider coord |
+| 99489 | Each additional 30 min of complex CCM | $78.16 | Extended complex care management |
+
+**Critical fact for sales:** RPM and CCM can be billed concurrently for the same patient. A diabetic patient with hypertension could generate $145 (RPM) + $66–144 (CCM) = **$211–$289/month** from Medicare.
+
+**Talk track:** *"The revenue is there — CMS is paying $200+ per patient per month for combined RPM and CCM. The challenge your practice faces is operational: who does the work, how is it documented, and how do you scale it without burning out your nurses? That's what Care Console solves."*
+
+---
+
+### RTM — Remote Therapeutic Monitoring
+
+**What it is:** Similar to RPM but focused on non-physiologic data — medication adherence, therapy response, pain levels, respiratory function from therapeutic devices. Think: a patient reporting their pain score after knee surgery, or tracking whether they took their GLP-1 injection.
+
+**Who cares:** Orthopedic practices (post-surgical recovery), weight management clinics (GLP-1 adherence), physical therapy providers, behavioral health practices.
+
+**Why it matters for Care Console:** RTM is the code set that directly maps to Care Console's Care Journey model. When a patient in an orthopedic surgery journey reports their pain level, completes a physiotherapy checklist, or logs their Oxford Knee Score — that's RTM-billable activity.
+
+**2026 rates:** RTM reimbursement increased ~20% overall due to new codes covering 2–15 day monitoring periods (mirroring RPM's 99445 structure).
+
+**Talk track:** *"Your orthopedic surgery journey already collects patient-reported outcomes — pain scores, mobility assessments, medication adherence. With Care Console, every one of those data points becomes documented RTM activity that's reimbursable under the new 2026 codes."*
+
+---
+
+### PCM — Principal Care Management
+
+**What it is:** The specialist's version of CCM. While CCM requires two or more chronic conditions and is typically billed by a primary care provider, PCM is for a specialist managing **one high-risk, complex condition** — heart failure, stage IV cancer, end-stage renal disease, etc.
+
+**Who cares:** Cardiologists, oncologists, nephrologists, endocrinologists — any specialist managing a single severe condition that requires more than 30 minutes of coordination per month.
+
+**How it differs from CCM:**
+
+```mermaid
+flowchart LR
+    subgraph CCM_BOX["CCM"]
+        CCM_DESC["2+ chronic conditions<br/>Primary care provider<br/>Broad coordination<br/>$66–144/month"]
+    end
+
+    subgraph PCM_BOX["PCM"]
+        PCM_DESC["1 complex condition<br/>Specialist provider<br/>Deep focus<br/>$66–83/month"]
+    end
+
+    subgraph APCM_BOX["APCM"]
+        APCM_DESC["Any complexity level<br/>Primary care only<br/>Whole-person bundle<br/>$16–117/month"]
+    end
+
+    CCM_BOX ---|"Cannot bill<br/>same month"| APCM_BOX
+    PCM_BOX ---|"Cannot bill<br/>same month"| APCM_BOX
+    CCM_BOX ---|"Can bill<br/>concurrently"| PCM_BOX
+
+    style CCM_BOX fill:#E6F1FB,stroke:#185FA5,color:#042C53
+    style PCM_BOX fill:#EEEDFE,stroke:#534AB7,color:#26215C
+    style APCM_BOX fill:#E1F5EE,stroke:#0F6E56,color:#04342C
+```
+
+**Talk track for specialists:** *"Your endocrinology patients on GLP-1 therapy need intensive management — dose titration, side effect monitoring, dietary coordination. PCM lets you bill for that coordination time, and Care Console's GLP-1 Care Journey is the workflow engine that tracks every touchpoint."*
+
+---
+
+## Part 2: Management models — The route maps
+
+These models define *how* care is organized and delivered. They are the "care journeys" that Care Console is built to orchestrate.
+
+### TEAM — Transforming Episode Accountability Model
+
+> **This is the single most important new model for 2026. Lead with it in hospital conversations.**
+
+**What it is:** A mandatory bundled payment model that launched January 1, 2026. Selected acute care hospitals (nearly 750 hospitals in 188 markets) must coordinate care from surgery through 30 days post-discharge for five surgical procedures: lower extremity joint replacement (LEJR), surgical hip fracture treatment, spinal fusion, coronary artery bypass graft (CABG), and major bowel procedures.
+
+**How it works:**
+
+```mermaid
+flowchart LR
+    A["Surgery<br/>(Anchor event)"] --> B["30-day<br/>episode window"]
+    B --> C{"Actual cost vs.<br/>target price"}
+    C -->|Below target| D["✅ Hospital keeps<br/>savings (up to 10%<br/>of target in Year 1)"]
+    C -->|Above target| E["❌ Hospital owes<br/>CMS repayment<br/>(starting Year 2)"]
+
+    style A fill:#E6F1FB,stroke:#185FA5,color:#042C53
+    style D fill:#EAF3DE,stroke:#3B6D11,color:#173404
+    style E fill:#FCEBEB,stroke:#A32D2D,color:#501313
+```
+
+**Why hospitals are anxious:** 2026 is upside-only (Track 1), but starting in 2027, hospitals face **downside risk of up to 20%** of their target reimbursement. A hospital doing 500 joint replacements per year could have millions of dollars at risk.
+
+**What drives TEAM success or failure:**
+
+```mermaid
+flowchart TD
+    subgraph COSTS["What inflates episode cost"]
+        R["Readmissions<br/>within 30 days"]
+        SNF["Extended SNF<br/>(skilled nursing) stays"]
+        ER["ER visits for<br/>complications"]
+        POOR["Poor discharge<br/>planning"]
+    end
+
+    subgraph SAVINGS["What reduces episode cost"]
+        COORD["Structured post-<br/>discharge coordination"]
+        EARLY["Early detection of<br/>complications"]
+        EDUC["Patient education<br/>and preparation"]
+        HOME["Home recovery<br/>vs. facility"]
+    end
+
+    COSTS --> OUTCOME["Episode cost<br/>above target"]
+    SAVINGS --> OUTCOME2["Episode cost<br/>below target"]
+
+    OUTCOME --> LOSS["Hospital loses money"]
+    OUTCOME2 --> WIN["Hospital earns bonus"]
+
+    style COSTS fill:#FCEBEB,stroke:#A32D2D,color:#501313
+    style SAVINGS fill:#EAF3DE,stroke:#3B6D11,color:#173404
+    style LOSS fill:#FCEBEB,stroke:#A32D2D,color:#501313
+    style WIN fill:#EAF3DE,stroke:#3B6D11,color:#173404
+```
+
+**Care Console's TEAM value proposition:** Your existing orthopedic surgery Care Journey (preparation → surgery → recovery with 8 steps, from surgery prescribed through full recovery) is *exactly* what TEAM hospitals need. It manages the 30-day post-discharge window with structured touchpoints, complication detection, and outcome tracking.
+
+**Talk track:** *"TEAM is mandatory. Your hospital is already in it. The question isn't whether to participate — it's whether you'll come out ahead or behind. Care Console gives you the care coordination infrastructure to manage the 30-day episode: pre-surgical preparation to reduce cancellations, discharge planning with automated checklists, post-discharge monitoring with escalation alerts, and outcome tracking for your quality score. Hospitals using structured care journey platforms see 15–30% fewer readmissions — and under TEAM, every avoided readmission goes straight to your bottom line."*
+
+**New TEAM requirement to highlight:** CMS now requires a **mandatory referral back to primary care** after discharge. This is operationally challenging for many hospitals. Care Console's communication channels and care plan workflows can automate this referral and track completion.
+
+---
+
+### TCM — Transitional Care Management
+
+**What it is:** A high-intensity, 30-day post-discharge care coordination "sprint." Unlike CCM (which is ongoing), TCM is a time-bound intervention to safely transition a patient from hospital to home.
+
+**The journey:**
+
+```mermaid
+flowchart LR
+    A["Patient<br/>discharged"] --> B["Phone call<br/>within 48 hours"]
+    B --> C["Medication<br/>reconciliation"]
+    C --> D["In-person or telehealth<br/>visit within 7–14 days"]
+    D --> E["30-day<br/>transition complete"]
+    E --> F{"Patient stable?"}
+    F -->|Yes| G["Transition to<br/>CCM or APCM"]
+    F -->|No| H["Escalate to<br/>readmission prevention"]
+
+    style A fill:#FAECE7,stroke:#993C1D,color:#4A1B0C
+    style E fill:#EAF3DE,stroke:#3B6D11,color:#173404
+    style H fill:#FCEBEB,stroke:#A32D2D,color:#501313
+```
+
+**Key milestones (must be documented):**
+- Contact within 48 hours of discharge (phone, chat, or video)
+- Medication reconciliation and education
+- Face-to-face or high-complexity telehealth visit within 7–14 days
+- Ongoing coordination for 30 days
+
+**2026 rates:** TCM pays $174–$283 per episode (higher for complex patients), billed once per 30-day period.
+
+**Care Console fit:** The platform's channels (chat, voice, video) enable the 48-hour contact. The care plan workflows track medication reconciliation. The AI Copilot can handle the initial outreach and triage, escalating to clinical staff when needed.
+
+**Talk track:** *"TCM is a high-value code — up to $283 per patient per episode — but most practices can't operationalize it because the 48-hour contact window is hard to hit consistently. Care Console's AI assistants make that first outreach automatically, document the interaction, and flag patients who need immediate clinical attention."*
+
+---
+
+### APCM — Advanced Primary Care Management
+
+> **This is the future of primary care billing. CMS explicitly designed it to replace the CCM billing model over time.**
+
+**What it is:** Introduced in 2025 and expanded in 2026, APCM bundles CCM, TCM, and basic care coordination into a single monthly fee. The revolutionary change: **APCM is not time-based.** Unlike CCM (which requires documenting 20+ minutes of care management), APCM pays a monthly fee for meeting 13 service elements — regardless of how many minutes are spent.
+
+**Why it matters:**
+
+```mermaid
+flowchart LR
+    subgraph OLD["Old model: CCM"]
+        OLD_DESC["Track every minute<br/>Meet 20-min threshold<br/>Deny if 1 minute short<br/>Per-code documentation"]
+    end
+
+    subgraph NEW["New model: APCM"]
+        NEW_DESC["Meet 13 service elements<br/>No time tracking required<br/>Monthly bundle per patient<br/>AI can deliver many elements"]
+    end
+
+    OLD -->|"CMS is moving<br/>practices toward"| NEW
+
+    style OLD fill:#FCEBEB,stroke:#A32D2D,color:#501313
+    style NEW fill:#EAF3DE,stroke:#3B6D11,color:#173404
+```
+
+**2026 APCM codes:**
+
+| Code | Patient complexity | 2026 rate/month | Can stack with RPM? |
+|------|-------------------|-----------------|---------------------|
+| G0556 | 0–1 chronic conditions | ~$16 | Yes |
+| G0557 | 2+ chronic conditions | ~$54 | Yes |
+| G0558 | 2+ chronic conditions + QMB status | ~$117 | Yes |
+
+**New in 2026:** Three add-on codes (G0568, G0569, G0570) for behavioral health integration alongside APCM, increasing reimbursement when psychiatric care coordination is involved.
+
+**Critical billing rule:** APCM cannot be billed in the same month as CCM, PCM, or TCM for the same patient. But APCM *can* be billed concurrently with RPM. A primary care practice managing a patient with diabetes and hypertension could bill G0557 ($54) + RPM codes ($145) = **$199/month** with simplified documentation.
+
+**The 13 service elements (what Care Console enables):**
+
+```mermaid
+mindmap
+  root((13 APCM<br/>service elements))
+    Patient consent<br/>and enrollment
+      Care Console onboarding workflow
+    Initiating visit<br/>for new patients
+      Scheduling via Care Plan
+    Comprehensive<br/>care management
+      Care Journeys with protocols
+    Medication<br/>reconciliation
+      Medication tracking in Care Plan
+    24/7 patient<br/>access
+      Channels — chat, voice, video
+    Care team<br/>communication
+      Team channels and AI Copilot
+    Preventive<br/>services
+      Automated screening reminders
+    Care plan<br/>creation
+      Structured care plan builder
+    Transitions<br/>of care
+      TCM workflow within platform
+    Population<br/>management
+      Analytics dashboard
+    Risk<br/>stratification
+      AI risk scoring
+    Performance<br/>measurement
+      Outcome tracking and reporting
+    Patient<br/>engagement
+      WhatsApp, app, nudges
+```
+
+**Talk track:** *"APCM is CMS telling primary care practices: 'Stop counting minutes and start delivering whole-person care.' The problem is that meeting all 13 service elements requires infrastructure that most practices don't have — 24/7 patient access, population risk stratification, care plan management, transition coordination. Care Console delivers all 13 elements out of the box. And because APCM isn't time-based, our AI Copilot can handle many elements autonomously, making it possible to manage thousands of patients without scaling your clinical staff proportionally."*
+
+---
+
+### BHI & CoCM — Behavioral Health Integration
+
+**What it is:** Models for integrating mental health care into physical health settings. BHI is general integration; CoCM (Collaborative Care Model) is a formal three-person team: Primary Care Provider + Care Manager + Psychiatric Consultant reviewing cases remotely.
+
+**Why it matters in 2026:** CMS introduced new add-on BHI codes that can be billed alongside APCM, increasing reimbursement by 7–21% for patients with co-occurring mental health conditions.
+
+**Care Console fit:** The platform's multi-role channels support the three-person CoCM team structure. The AI Copilot can administer PHQ-9 depression screens, GAD-7 anxiety assessments, and flag patients whose scores worsen — triggering psychiatric consultant review.
+
+**Talk track:** *"Half your chronic disease patients have undiagnosed anxiety or depression. The new 2026 BHI codes let you bill for addressing it — but only if you have the workflow to screen, track, and coordinate between PCP, care manager, and psychiatrist. Care Console does that natively."*
+
+---
+
+## Part 3: Payment models — The financial structure
+
+### TEAM — detailed positioning
+
+*(See full description above in Management Models)*
+
+**Hospital conversation checklist:**
+
+```mermaid
+flowchart TD
+    Q1{"Is this hospital in a<br/>mandatory TEAM CBSA?"} -->|Yes| A1["They MUST participate<br/>Lead with risk reduction"]
+    Q1 -->|No| Q2{"Were they in BPCI<br/>Advanced or CJR?"}
+    Q2 -->|Yes| A2["Voluntary opt-in eligible<br/>Lead with building on<br/>existing bundled payment experience"]
+    Q2 -->|No| A3["Not in TEAM<br/>Pivot to RPM/CCM<br/>opportunity"]
+
+    A1 --> PITCH["Position Care Console as<br/>the 30-day episode<br/>management platform"]
+    A2 --> PITCH
+
+    style Q1 fill:#FAEEDA,stroke:#854F0B,color:#412402
+    style PITCH fill:#E1F5EE,stroke:#0F6E56,color:#04342C
+```
+
+### ACO / MSSP — Accountable Care Organizations
+
+**What it is:** Groups of providers who agree to share responsibility for the total cost of care for a defined patient population. If total spending comes in under a benchmark, the ACO shares in the savings. Under MSSP (Medicare Shared Savings Program), ACOs can earn or lose up to 40% of their benchmark.
+
+**Care Console relevance:** ACOs need longitudinal care management across their entire population. Care Console's ability to manage multiple care journeys (chronic disease, preventive health, post-surgical recovery) across a population — with AI-powered risk stratification and proactive outreach — directly supports the ACO's goal of keeping patients healthy and out of the hospital.
+
+**Talk track:** *"Your ACO's shared savings depend on keeping patients out of the ER and managing chronic conditions proactively. Care Console is the operational backbone — we run the care journeys that keep your population healthy, and our analytics show you exactly which patients are at risk before they become costly."*
+
+---
+
+## Part 4: Specialty care journeys — Clinical blueprints
+
+These are specific clinical journeys where Care Console has ready-made or easily configurable Care Journey templates.
+
+### GLP-1 / Obesity and metabolic health management
+
+**The opportunity:** The US GLP-1 market is projected to reach $30+ billion by 2035, but the care infrastructure is almost nonexistent. Most patients receive a prescription and nothing else — no structured follow-up, no adherence monitoring, no body composition tracking.
+
+**The Care Console GLP-1 journey (6 phases):**
+
+```mermaid
+flowchart LR
+    P1["Phase 1<br/>Discovery &<br/>Qualification<br/>Day 0–7"] --> P2["Phase 2<br/>Baseline<br/>Assessment<br/>Day 7–21"]
+    P2 --> P3["Phase 3<br/>Drug Initiation<br/>& Education<br/>Week 3–5"]
+    P3 --> P4["Phase 4<br/>Dose Titration &<br/>Active Mgmt<br/>Month 2–6"]
+    P4 --> P5["Phase 5<br/>Plateau &<br/>Optimization<br/>Month 6–12"]
+    P5 --> P6["Phase 6<br/>Long-term<br/>Maintenance<br/>Month 12–24+"]
+
+    style P1 fill:#E6F1FB,stroke:#185FA5,color:#042C53
+    style P2 fill:#E6F1FB,stroke:#185FA5,color:#042C53
+    style P3 fill:#EEEDFE,stroke:#534AB7,color:#26215C
+    style P4 fill:#EEEDFE,stroke:#534AB7,color:#26215C
+    style P5 fill:#E1F5EE,stroke:#0F6E56,color:#04342C
+    style P6 fill:#E1F5EE,stroke:#0F6E56,color:#04342C
+```
+
+**Billable codes across the GLP-1 journey:**
+- RPM (99454/99445 + 99457/99458): Weight, glucose, blood pressure monitoring — $145+/month
+- CCM (99490 + 99439): Care coordination for patients with obesity + diabetes/HTN — $66–116/month
+- PCM (for endocrinologists managing obesity as principal condition): $66–83/month
+- RTM: Medication adherence, dietary compliance, exercise tracking
+- APCM (G0557): For primary care managing the whole patient — $54/month + RPM stack
+
+**Talk track:** *"GLP-1 drugs cost employers $12,000–$16,000 per patient per year, and two-thirds of patients quit within 12 months. That's $8,000–$11,000 wasted per patient. Our GLP-1 Care Journey keeps patients adherent through structured touchpoints, proactive side-effect management, and body composition monitoring — and it generates $150–$250 per patient per month in RPM/CCM revenue while doing it."*
+
+---
+
+### Orthopedic surgical journey (TEAM-aligned)
+
+**The opportunity:** With TEAM now mandatory, every hospital performing joint replacements, hip fracture repairs, and spinal fusions needs a 30-day episode management platform. Care Console's existing orthopedic surgery journey maps directly to TEAM requirements.
+
+**The Care Console orthopedic journey (8 steps):**
+
+```mermaid
+flowchart TD
+    subgraph PREP["Preparation"]
+        S1["1. Surgery<br/>prescribed"]
+        S2["2. Scheduling"]
+        S3["3. Surgical profile<br/>& PAC"]
+        S4["4. Admission"]
+    end
+
+    subgraph SURG["Surgery"]
+        S5["Procedure<br/>(Anchor event)"]
+    end
+
+    subgraph RECOVERY["Recovery — 30-day TEAM episode"]
+        S6["5. Discharge"]
+        S7["6. Suture removal"]
+        S8["7. Physiotherapy"]
+        S9["8. Full recovery"]
+    end
+
+    S1 --> S2 --> S3 --> S4 --> S5
+    S5 --> S6 --> S7 --> S8 --> S9
+
+    style PREP fill:#E6F1FB,stroke:#185FA5,color:#042C53
+    style SURG fill:#FAEEDA,stroke:#854F0B,color:#412402
+    style RECOVERY fill:#E1F5EE,stroke:#0F6E56,color:#04342C
+```
+
+**TEAM-specific value of each phase:**
+
+| Phase | TEAM impact | Care Console capability |
+|-------|-----------|----------------------|
+| Pre-surgery education | Reduces cancellations and no-shows | Welcome message, outcome reports, testimonial videos |
+| Surgical profile & PAC | Ensures accurate risk coding for target price | Assessment forms, Oxford Knee Score, gait analysis |
+| Admission checklist | Prevents missing documentation | Automated checklist with escalation |
+| Discharge | Triggers TEAM mandatory PCP referral | Automated referral and confirmation tracking |
+| Post-discharge monitoring | Prevents costly readmissions | AI Copilot touchpoints at Day 3, 7, 14, 21, 30 |
+| Pain management | Reduces ER visits for uncontrolled pain | Medication reminders, pain score tracking (RTM-billable) |
+| Physiotherapy compliance | Improves outcomes and quality score | Exercise reminders with video guides |
+| Outcome tracking | Determines TEAM quality adjustment | Oxford Knee Score, Forgotten Joint Score, patient satisfaction |
+
+---
+
+### Chronic disease management (Diabetes, HTN, Heart Failure)
+
+**The opportunity:** The bread-and-butter of RPM and CCM billing. Millions of Medicare patients with chronic conditions generate steady, recurring monthly revenue.
+
+**Applicable models:** RPM + CCM (concurrent), or APCM + RPM for primary care settings.
+
+**Talk track:** *"A practice managing 500 diabetic patients with hypertension could generate $100,000–$140,000 per month in combined RPM and CCM revenue. But without an operational platform, that money stays on the table. Care Console makes it operationally feasible — our AI handles the routine monitoring, your nurses handle the exceptions, and the platform documents everything for compliant billing."*
+
+---
+
+### Preventive health (ProHealth-aligned)
+
+**The opportunity:** Apollo's ProHealth program (30+ million screenings, AI risk scores) can be repositioned for the US market as a population health screening and longitudinal wellness program.
+
+**US billing pathway:** APCM (G0556 for patients with 0–1 chronic conditions) + Annual Wellness Visit (AWV) as the initiating visit. For patients identified as high-risk, transition into CCM or PCM pathways.
+
+**Talk track:** *"Most preventive health programs end at the report. ProHealth, powered by Care Console, turns the health check into an ongoing care journey — AI risk scores predict who needs intervention, care plans are automatically generated, and health mentors follow up until outcomes improve. That's the APCM model in action."*
+
+---
+
+## Part 5: Quick-reference — Model compatibility matrix
+
+Use this table to quickly answer "can we bill X and Y together?" in meetings.
+
+| | RPM | CCM | PCM | TCM | APCM | RTM | BHI |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| **RPM** | — | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
+| **CCM** | ✅ | — | ✅ | ❌ | ❌ | ✅ | ✅ |
+| **PCM** | ✅ | ✅ | — | ❌ | ❌ | ✅ | ✅ |
+| **TCM** | ✅ | ❌ | ❌ | — | ❌ | ✅ | ✅ |
+| **APCM** | ✅ | ❌ | ❌ | ❌ | — | ✅ | ✅ |
+| **RTM** | ❌ | ✅ | ✅ | ✅ | ✅ | — | ✅ |
+| **BHI** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | — |
+
+✅ = Can bill concurrently for same patient same month
+❌ = Cannot bill concurrently (or same device type for RPM/RTM)
+
+**Key rules to remember:**
+- APCM replaces CCM, PCM, and TCM — cannot bill together
+- RPM stacks with almost everything — always recommend it
+- BHI stacks with everything — the new 2026 add-on codes make this lucrative
+- RPM and RTM cannot use the same device for the same patient
+
+---
+
+## Part 6: Conversation starters by buyer persona
+
+### For the physician practice owner/administrator
+
+*"Are you currently billing RPM or CCM for your chronic disease patients? Most practices we talk to aren't — and they're leaving $150–$250 per patient per month on the table. Care Console makes it turnkey: we provide the platform, the AI-powered monitoring, and optionally the remote care team. Your practice bills the codes, keeps the margin, and your patients get better care."*
+
+### For the hospital CFO (TEAM conversation)
+
+*"You're in a mandatory TEAM CBSA. In 2026 it's upside-only, but starting next year you're at risk for 20% of your target price on every surgical episode. The single biggest driver of episode cost overruns is preventable readmissions in the 30-day window. Care Console gives your surgical teams a structured care journey platform that catches complications early, ensures discharge compliance, and tracks outcomes for your quality score. What does a 15% reduction in surgical readmissions mean for your TEAM performance?"*
+
+### For the VP of population health at a health system
+
+*"You're running an ACO and need to keep your population healthy across multiple care lines — chronic disease, post-surgical recovery, preventive health. Today you probably have different tools for each. Care Console is one platform for all of them — same channels, same AI Copilot, same analytics. And because we track clinical outcomes natively, you have publishable data for your MSSP quality reporting."*
+
+### For the RPM/CCM service company CEO
+
+*"You're scaling monitoring services across hundreds of practices, and your current tooling is holding you back. Care Console gives you a white-label platform with care journey orchestration, AI-powered patient engagement, and billing documentation built in. Your clinical staff focuses on clinical judgment; the platform handles the workflows. And because we price per patient, your unit economics scale with you."*
+
+### For the employer benefits director
+
+*"You're spending $12,000+ per year on GLP-1 prescriptions per employee, and half of them quit within 12 months. That's not a drug problem — it's a care infrastructure problem. Our GLP-1 Care Journey keeps patients adherent through 24 months of structured support: dose titration management, dietary guidance, exercise coaching, and outcome tracking. The ROI is $3–5 saved for every $1 invested in the program."*
+
+---
+
+## Glossary of US healthcare terms
+
+| Term | What it means | Why it matters |
+|------|-------------|---------------|
+| **PPPM** | Per Patient Per Month | Standard pricing unit for care management services |
+| **CPT code** | Current Procedural Terminology code | The billing codes used for RPM, CCM, etc. |
+| **HCPCS** | Healthcare Common Procedure Coding System | Used for APCM codes (G0556, G0557, G0558) |
+| **BAA** | Business Associate Agreement | HIPAA contract required before handling patient data |
+| **CBSA** | Core-Based Statistical Area | Geographic regions where TEAM is mandatory |
+| **FQHC** | Federally Qualified Health Center | Community health centers serving underserved populations |
+| **RHC** | Rural Health Clinic | Clinics in underserved rural areas |
+| **ACO** | Accountable Care Organization | Provider group sharing financial risk for a population |
+| **MSSP** | Medicare Shared Savings Program | The largest ACO program in Medicare |
+| **DRG** | Diagnosis-Related Group | Hospital payment category that drives TEAM target prices |
+| **BPCI** | Bundled Payments for Care Improvement | Predecessor to TEAM (ended 2025) |
+| **CJR** | Comprehensive Joint Replacement | Earlier bundled payment model for joint replacements |
+| **QMB** | Qualified Medicare Beneficiary | Low-income Medicare enrollee — higher APCM rate |
+| **MIPS** | Merit-Based Incentive Payment System | Quality reporting program for Medicare providers |
+| **AWV** | Annual Wellness Visit | Can serve as APCM initiating visit |
+| **PHQ-9** | Patient Health Questionnaire-9 | Standard depression screening tool |
+| **GAD-7** | Generalized Anxiety Disorder-7 | Standard anxiety screening tool |
+| **SDOH** | Social Determinants of Health | Non-clinical factors affecting health outcomes |
+| **EHR** | Electronic Health Record | The hospital's clinical system (Epic, Cerner, MEDITECH) |
+| **PCP** | Primary Care Provider | Required referral under TEAM at discharge |
+
+---
+
+*Updated March 2026. Reimbursement rates reflect the CMS 2026 Physician Fee Schedule Final Rule. Verify specific rates for your locality using the CMS Physician Fee Schedule lookup tool.*
